@@ -1,0 +1,1274 @@
+/* Web Annotator Ultra CSS - Premium Glassmorphism & Modern Styling */
+
+/* Reset/Styles wrapper to avoid conflicts with host page styles */
+.wau-reset {
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #f1f1f4 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.wau-reset *, .wau-reset *::before, .wau-reset *::after {
+  box-sizing: border-box !important;
+}
+
+/* Launcher Floating Button */
+.wau-launcher {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4), 
+              0 8px 10px -6px rgba(79, 70, 229, 0.4),
+              inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2147483646 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.wau-launcher:hover {
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.5), 
+              0 10px 10px -5px rgba(79, 70, 229, 0.4) !important;
+}
+
+.wau-launcher svg {
+  width: 24px !important;
+  height: 24px !important;
+  fill: none !important;
+  stroke: #ffffff !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.wau-launcher.wau-active-launcher {
+  transform: rotate(45deg) scale(0.9) !important;
+  background: #27272a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Canvas Overlay */
+.wau-canvas-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483640 !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* Floating Draggable Toolbar */
+.wau-toolbar {
+  position: fixed !important;
+  bottom: 96px;
+  right: 24px;
+  background: rgba(18, 18, 24, 0.85) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.3),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  padding: 8px !important;
+  gap: 6px !important;
+  z-index: 2147483645 !important;
+  user-select: none !important;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  pointer-events: none;
+}
+
+.wau-toolbar.wau-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+/* Drag Handle */
+.wau-drag-handle {
+  width: 24px !important;
+  height: 36px !important;
+  cursor: grab !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  opacity: 0.4 !important;
+  transition: opacity 0.2s !important;
+  padding: 0 4px !important;
+}
+
+.wau-drag-handle:hover {
+  opacity: 0.8 !important;
+}
+
+.wau-drag-handle::before,
+.wau-drag-handle::after {
+  content: "" !important;
+  display: block !important;
+  width: 4px !important;
+  height: 4px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 0 #fff, 0 -8px 0 #fff, 6px 0 0 #fff, 6px 8px 0 #fff, 6px -8px 0 #fff !important;
+}
+
+.wau-drag-handle:active {
+  cursor: grabbing !important;
+}
+
+/* Divider */
+.wau-divider {
+  width: 1px !important;
+  height: 24px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  margin: 0 4px !important;
+}
+
+/* Toolbar Buttons */
+.wau-btn {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #a1a1aa !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.wau-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f5 !important;
+}
+
+.wau-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.wau-btn.wau-active {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.wau-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* Thinner stroke for temporary tools clock icon overlays */
+#wau-btn-temp-pen svg circle,
+#wau-btn-temp-pen svg path:not([stroke-dasharray]),
+#wau-btn-temp-highlighter svg circle,
+#wau-btn-temp-highlighter svg path:not([stroke-dasharray]) {
+  stroke-width: 1px !important;
+}
+
+/* Tooltip */
+.wau-tooltip::after {
+  content: attr(data-tooltip) !important;
+  position: absolute !important;
+  bottom: 125% !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(5px) !important;
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f5 !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25) !important;
+}
+
+.wau-tooltip:hover::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Popovers for settings */
+.wau-popover {
+  position: absolute !important;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(24, 24, 27, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-width: 150px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 2147483647 !important;
+}
+
+.wau-popover-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto !important;
+}
+
+.wau-popover-title {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  color: #71717a !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 2px !important;
+}
+
+/* Colors palette in popover */
+.wau-color-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 6px !important;
+}
+
+.wau-color-swatch {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  border: 2px solid transparent !important;
+  transition: transform 0.1s !important;
+}
+
+.wau-color-swatch:hover {
+  transform: scale(1.15) !important;
+}
+
+.wau-color-swatch.wau-selected {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Custom Color Picker input wrapper */
+.wau-custom-color {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+
+.wau-custom-color input[type="color"] {
+  border: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+.wau-custom-color span {
+  font-size: 11px !important;
+  color: #a1a1aa !important;
+}
+
+/* Range input styled */
+.wau-size-slider {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+  background: #3f3f46 !important;
+  outline: none !important;
+}
+
+.wau-size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: #6366f1 !important;
+  cursor: pointer !important;
+  border: none !important;
+}
+
+.wau-size-slider::-webkit-slider-thumb:hover {
+  background: #818cf8 !important;
+  transform: scale(1.1) !important;
+}
+
+/* Shape selection grid */
+.wau-shape-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 4px !important;
+}
+
+.wau-shape-option {
+  padding: 6px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 6px !important;
+  color: #a1a1aa !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  transition: all 0.2s !important;
+}
+
+.wau-shape-option:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f5 !important;
+}
+
+.wau-shape-option.wau-selected {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-color: #6366f1 !important;
+  color: #818cf8 !important;
+}
+
+.wau-shape-option svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Export options popover list */
+.wau-export-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 180px !important;
+}
+
+.wau-export-item {
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: background 0.2s !important;
+  color: #e4e4e7 !important;
+  font-size: 12px !important;
+}
+
+.wau-export-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.wau-export-item svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 1.5 !important;
+}
+
+/* Draggable Sticky Notes */
+.wau-sticky-note {
+  position: absolute !important;
+  width: 200px !important;
+  min-height: 120px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15), 
+              0 4px 6px -2px rgba(0, 0, 0, 0.1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  z-index: 2147483642 !important;
+  transition: transform 0.1s, box-shadow 0.2s !important;
+  cursor: default !important;
+}
+
+/* Sticky Colors */
+.wau-sticky-yellow { background-color: #fef08a !important; color: #854d0e !important; }
+.wau-sticky-blue { background-color: #bfdbfe !important; color: #1e3a8a !important; }
+.wau-sticky-green { background-color: #bbf7d0 !important; color: #166534 !important; }
+.wau-sticky-pink { background-color: #fbcfe8 !important; color: #9d174d !important; }
+
+.wau-sticky-note.wau-dragging {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.15) !important;
+  transform: scale(1.02) !important;
+}
+
+.wau-sticky-header {
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding: 0 6px !important;
+  gap: 4px !important;
+  cursor: move !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+
+.wau-sticky-btn {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: inherit !important;
+  opacity: 0.6 !important;
+  transition: opacity 0.2s, background-color 0.2s !important;
+}
+
+.wau-sticky-btn:hover {
+  opacity: 1 !important;
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.wau-sticky-btn svg {
+  width: 10px !important;
+  height: 10px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+}
+
+.wau-sticky-body {
+  flex: 1 !important;
+  padding: 6px 8px !important;
+}
+
+.wau-sticky-textarea {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  resize: none !important;
+  outline: none !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.wau-sticky-footer {
+  height: 20px !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 9px !important;
+  opacity: 0.5 !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+.wau-sticky-colors {
+  display: flex !important;
+  gap: 3px !important;
+}
+
+.wau-sticky-color-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.15s ease-in-out !important;
+}
+
+.wau-sticky-color-dot:hover {
+  transform: scale(1.2) !important;
+}
+
+.wau-sticky-color-dot.wau-selected {
+  transform: scale(1.2) !important;
+  border-color: rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Minimized sticky note */
+.wau-sticky-minimized {
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: move !important;
+}
+
+.wau-sticky-minimized .wau-sticky-header {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.wau-sticky-minimized .wau-sticky-body,
+.wau-sticky-minimized .wau-sticky-footer {
+  display: none !important;
+}
+
+.wau-sticky-minimized svg.wau-sticky-pin-icon {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+  cursor: move !important;
+}
+
+/* Notes Sidebar panel */
+.wau-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  right: -420px !important; /* Start hidden off-screen */
+  width: 400px !important;
+  height: 100vh !important;
+  background: rgba(18, 18, 24, 0.9) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3) !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.wau-sidebar.wau-open {
+  right: 0 !important;
+}
+
+.wau-sidebar-header {
+  padding: 20px 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.wau-sidebar-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.wau-sidebar-close {
+  background: transparent !important;
+  border: none !important;
+  color: #a1a1aa !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  transition: all 0.2s !important;
+}
+
+.wau-sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.wau-sidebar-close svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+}
+
+/* Sidebar scrollable contents */
+.wau-sidebar-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+/* Styled scrollbar for sidebar */
+.wau-sidebar-content::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.wau-sidebar-content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.wau-sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 3px !important;
+}
+
+.wau-sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.wau-section-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #a1a1aa !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin: 0 0 10px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.wau-meta-card {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  font-size: 12px !important;
+}
+
+.wau-meta-row {
+  display: flex !important;
+  margin-bottom: 6px !important;
+}
+
+.wau-meta-row:last-child {
+  margin-bottom: 0 !important;
+}
+
+.wau-meta-label {
+  width: 70px !important;
+  color: #71717a !important;
+  font-weight: 600 !important;
+}
+
+.wau-meta-val {
+  flex: 1 !important;
+  color: #d4d4d8 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Bullet list takeaway section */
+.wau-bullet-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.wau-bullet-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+}
+
+.wau-bullet-item-input {
+  flex: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: #e4e4e7 !important;
+  font-size: 13px !important;
+  font-family: inherit !important;
+  resize: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+}
+
+.wau-bullet-remove-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #71717a !important;
+  cursor: pointer !important;
+  padding: 2px !important;
+  border-radius: 4px !important;
+  display: flex !important;
+}
+
+.wau-bullet-remove-btn:hover {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.wau-bullet-remove-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+}
+
+.wau-add-bullet-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.15) !important;
+  border-radius: 8px !important;
+  color: #a1a1aa !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  transition: all 0.2s !important;
+  font-weight: 500 !important;
+}
+
+.wau-add-bullet-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.wau-add-bullet-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+}
+
+/* Rich textarea */
+.wau-notes-editor-wrapper {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Rich text editor container */
+.wau-notes-editor-container {
+  display: flex !important;
+  flex-direction: column !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  overflow: hidden !important;
+  margin-top: 8px !important;
+  transition: border-color 0.2s !important;
+  flex: 1 !important;
+}
+
+.wau-notes-editor-container:focus-within {
+  border-color: rgba(99, 102, 241, 0.5) !important;
+}
+
+.wau-editor-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 8px !important;
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.wau-editor-btn {
+  width: 26px !important;
+  height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  color: #a1a1aa !important;
+  padding: 0 !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+.wau-editor-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.wau-editor-btn.wau-active {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.wau-notes-editable {
+  flex: 1 !important;
+  min-height: 200px !important;
+  max-height: 400px !important;
+  padding: 12px !important;
+  overflow-y: auto !important;
+  outline: none !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #e4e4e7 !important;
+  cursor: text !important;
+  text-align: left !important;
+}
+
+/* Placeholder support for contenteditable */
+.wau-notes-editable:empty:before {
+  content: attr(placeholder) !important;
+  color: #71717a !important;
+  pointer-events: none !important;
+}
+
+/* Code Formatting inside notes */
+.wau-notes-editable pre.wau-code-block {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  margin: 8px 0 !important;
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace !important;
+  font-size: 12px !important;
+  color: #a78bfa !important; /* light purple color for code text */
+  overflow-x: auto !important;
+  white-space: pre !important;
+}
+
+/* Reset inner code tags to prevent style bleeding (e.g. pink backgrounds/text) from host websites */
+.wau-notes-editable pre.wau-code-block code {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  display: block !important;
+}
+
+.wau-notes-editable img.wau-notes-img {
+  max-width: 100% !important;
+  border-radius: 8px !important;
+  margin: 10px 0 !important;
+  display: block !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.wau-sidebar-footer {
+  padding: 16px 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(10, 10, 12, 0.4) !important;
+}
+
+.wau-sync-indicator {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 11px !important;
+  color: #71717a !important;
+}
+
+.wau-sync-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background-color: #10b981 !important;
+  box-shadow: 0 0 8px #10b981 !important;
+}
+
+.wau-syncing .wau-sync-dot {
+  background-color: #f59e0b !important;
+  box-shadow: 0 0 8px #f59e0b !important;
+  animation: wau-pulse 1s infinite alternate !important;
+}
+
+@keyframes wau-pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* Toast Notification */
+.wau-toast {
+  position: fixed !important;
+  top: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(-20px) !important;
+  background: rgba(24, 24, 27, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+  color: #ffffff !important;
+  padding: 10px 20px !important;
+  border-radius: 30px !important;
+  z-index: 2147483647 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.wau-toast.wau-toast-show {
+  transform: translateX(-50%) translateY(0) !important;
+  opacity: 1 !important;
+}
+
+.wau-toast svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: #10b981 !important;
+  stroke-width: 2 !important;
+}
+
+/* Vertical Layout for Toolbar */
+.wau-toolbar.wau-vertical {
+  flex-direction: column !important;
+  padding: 8px 6px !important;
+  gap: 6px !important;
+}
+
+.wau-toolbar.wau-vertical .wau-drag-handle {
+  width: 38px !important;
+  height: 18px !important;
+  flex-direction: row !important;
+  gap: 3px !important;
+  padding: 4px 0 !important;
+  cursor: grab !important;
+}
+
+.wau-toolbar.wau-vertical .wau-drag-handle::before,
+.wau-toolbar.wau-vertical .wau-drag-handle::after {
+  content: "" !important;
+  display: block !important;
+  width: 4px !important;
+  height: 4px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  box-shadow: 8px 0 0 #fff, -8px 0 0 #fff, 0 6px 0 #fff, 8px 6px 0 #fff, -8px 6px 0 #fff !important;
+}
+
+.wau-toolbar.wau-vertical .wau-divider {
+  width: 24px !important;
+  height: 1px !important;
+  margin: 4px 0 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Vertical Mode Popovers positions - set baseline transition styles */
+.wau-toolbar.wau-vertical .wau-popover {
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.2s !important;
+}
+
+/* Forecolor picker formatting */
+.wau-editor-color-picker {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: transparent !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease-in-out !important;
+}
+
+/* Sidebar button base theme */
+.wau-sidebar-btn {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #a1a1aa !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+.wau-sidebar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar Light Mode styles */
+.wau-sidebar.wau-light-mode {
+  background: #ffffff !important;
+  border-left: 1px solid #e4e4e7 !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-sidebar-title {
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-sidebar-header,
+.wau-sidebar.wau-light-mode .wau-sidebar-footer {
+  border-color: #e4e4e7 !important;
+  background: #fafafa !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-meta-card {
+  background-color: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-meta-label {
+  color: #71717a !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-meta-val {
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-section-title {
+  color: #71717a !important;
+  border-color: #e4e4e7 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-bullet-item input {
+  color: #18181b !important;
+  background: transparent !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-bullet-item input:focus {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  background: #ffffff !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-add-bullet-btn {
+  background: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+  color: #3f3f46 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-add-bullet-btn:hover {
+  background: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-notes-editor-container {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-editor-toolbar {
+  background-color: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-editor-btn {
+  color: #71717a !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-editor-btn:hover {
+  background-color: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-editor-btn.wau-active {
+  background-color: #d4d4d8 !important;
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-notes-editable {
+  color: #18181b !important;
+  background-color: #ffffff !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-notes-editable pre.wau-code-block {
+  background-color: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+  color: #6d28d9 !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-sync-text {
+  color: #71717a !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-theme-sun {
+  display: none !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-theme-moon {
+  display: block !important;
+  color: #71717a !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-theme-moon:hover {
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-sidebar-btn {
+  color: #71717a !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-sidebar-btn:hover {
+  background-color: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+.wau-sidebar.wau-light-mode .wau-editor-color-picker {
+  border-color: #e4e4e7 !important;
+}
+
+/* Draggable Text Boxes */
+.wau-textbox-container {
+  position: absolute !important;
+  z-index: 2147483642 !important;
+  padding: 4px 6px !important;
+  border: 1px dashed transparent !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  min-width: 120px !important;
+  max-width: 450px !important;
+  transition: border-color 0.2s, background-color 0.2s !important;
+  box-sizing: border-box !important;
+}
+
+/* Show dashed border and light background on hover or focus */
+.wau-textbox-container:hover,
+.wau-textbox-container.wau-focused {
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  background: rgba(99, 102, 241, 0.05) !important;
+}
+
+.wau-textbox-toolbar {
+  position: absolute !important;
+  bottom: calc(100% + 4px) !important;
+  left: 0 !important;
+  display: none !important; /* hidden by default */
+  align-items: center !important;
+  background: rgba(24, 24, 27, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px !important;
+  padding: 3px 6px !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  z-index: 2147483643 !important;
+  pointer-events: auto !important;
+}
+
+/* Show toolbar only when focused or hovered */
+.wau-textbox-container:hover .wau-textbox-toolbar,
+.wau-textbox-container.wau-focused .wau-textbox-toolbar {
+  display: flex !important;
+}
+
+.wau-textbox-drag-handle {
+  cursor: move !important;
+  display: flex !important;
+  align-items: center !important;
+  color: #a1a1aa !important;
+  padding: 2px !important;
+}
+.wau-textbox-drag-handle:hover {
+  color: #f4f4f5 !important;
+}
+
+.wau-textbox-size-select {
+  background: #27272a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f4f4f5 !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  padding: 1px 3px !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+.wau-textbox-color-picker {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  border-radius: 4px !important;
+}
+
+.wau-textbox-del-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #ef4444 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px !important;
+  border-radius: 4px !important;
+}
+.wau-textbox-del-btn:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.wau-textbox-editor {
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  word-break: break-word !important;
+  min-height: 20px !important;
+  white-space: pre-wrap !important;
+  box-sizing: border-box !important;
+}
+
+/* contenteditable placeholder helper */
+.wau-textbox-editor:empty::before {
+  content: attr(placeholder) !important;
+  color: #a1a1aa !important;
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+

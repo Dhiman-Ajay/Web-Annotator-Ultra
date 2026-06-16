@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Annotator Ultra</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wau-popup-container">
+    <!-- Header -->
+    <header class="wau-popup-header">
+      <div class="wau-popup-brand">
+        <div class="wau-logo">A</div>
+        <h1>Web Annotator <span>Ultra</span></h1>
+      </div>
+      <div class="wau-version">v1.0</div>
+    </header>
+
+    <!-- Main Switch -->
+    <div class="wau-toggle-card">
+      <div class="wau-toggle-info">
+        <div class="wau-toggle-label">Annotator Overlay</div>
+        <div class="wau-toggle-desc" id="wau-toggle-desc">Disabled on pages</div>
+      </div>
+      <label class="wau-switch">
+        <input type="checkbox" id="wau-global-toggle">
+        <span class="wau-slider"></span>
+      </label>
+    </div>
+
+    <!-- Current Page Stats -->
+    <div class="wau-card wau-stats-card" id="wau-current-page-card" style="display: none;">
+      <div class="wau-card-title">This Page</div>
+      <div class="wau-stats-grid">
+        <div class="wau-stat-box">
+          <div class="wau-stat-num" id="wau-stat-drawings">0</div>
+          <div class="wau-stat-lbl">Drawings</div>
+        </div>
+        <div class="wau-stat-box">
+          <div class="wau-stat-num" id="wau-stat-notes">0</div>
+          <div class="wau-stat-lbl">Sticky Notes</div>
+        </div>
+      </div>
+      <div class="wau-card-actions">
+        <button class="wau-btn-secondary" id="wau-clear-page-btn">Clear Page Data</button>
+      </div>
+    </div>
+
+    <!-- History Panel -->
+    <div class="wau-history-section">
+      <div class="wau-section-header">
+        <span>Recent Annotations</span>
+        <button class="wau-link-btn" id="wau-clear-history-btn">Clear All</button>
+      </div>
+      <div class="wau-history-list" id="wau-history-list">
+        <div class="wau-empty-state">No annotated pages found. Start studying websites and writing notes!</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="wau-popup-footer">
+      <span>Auto-saves items to local storage</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
